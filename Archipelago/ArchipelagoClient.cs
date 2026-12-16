@@ -15,6 +15,7 @@ using FlipwitchAP.Data;
 using static FlipwitchAP.Data.FlipwitchLocations;
 using System.Collections.ObjectModel;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 namespace FlipwitchAP.Archipelago;
 
@@ -33,12 +34,12 @@ public class ArchipelagoClient
     private DeathLinkHandler _deathLinkHandler;
     private ArchipelagoSession _session;
     private static readonly Queue<ReceivedItem> ItemsToProcess = new();
-    private static readonly List<ReceivedItem> AllReceivedItems = new();
     private readonly SortedDictionary<long, ArchipelagoItem> _locationTable = new() { };
     public readonly List<string> CutsceneIDsForTraps = new();
     public static bool IsInGame = false;
     public static bool PlayerWasDeathlinked = false;
     public bool FirstTimeWarp = false;
+    public static bool PlayerDiedRestarting = false;
     
     
     /// <summary>
@@ -216,11 +217,6 @@ public class ArchipelagoClient
             {
                 continue;
             }
-            // There's like one coin chest in cabaret lol
-            if (location.APLocationID == 494 && (ServerData.QuestForSex == ArchipelagoData.Quest.Off || ServerData.QuestForSex == ArchipelagoData.Quest.Sensei))
-            {
-                continue;
-            }
             if (location.PrimaryCallName.Contains("ChaosKey") && !ServerData.ShuffleChaosPieces)
             {
                 continue;
@@ -266,7 +262,7 @@ public class ArchipelagoClient
                 continue;
             }
 
-            if (location.Type == WARP && !ServerData.CrystalTeleport)
+            if (location.Type == WARP && ServerData.CrystalTeleport == ArchipelagoData.TeleportType.Off)
             {
                 continue;
             }
@@ -280,7 +276,7 @@ public class ArchipelagoClient
     }
 
     /// <summary>
-    /// something we wrong or we need to properly disconnect from the server. cleanup and re null our session
+    /// something went wrong or we need to properly disconnect from the server. cleanup and re null our session
     /// </summary>
     private void Disconnect()
     {
@@ -289,7 +285,6 @@ public class ArchipelagoClient
         _session = null;
         _allowCoroutines = false;
         Authenticated = false;
-        AllReceivedItems.Clear();
     }
 
     public void Cleanup()
@@ -317,13 +312,18 @@ public class ArchipelagoClient
         var item = helper.DequeueItem();
         var receivedItem = new ReceivedItem(item, helper.Index);
         ItemsToProcess.Enqueue(receivedItem);
-        AllReceivedItems.Add(receivedItem);
+        ServerData.AddItemToItemCache(helper.Index, receivedItem);
+        Plugin.Logger.LogInfo($"There are {ServerData.GetReceivedItemCount()} items stored to refer to later.");
     }
 
     private IEnumerator HandleQueuedItems()
     {
         while (_allowCoroutines)
         {
+            while (PlayerDiedRestarting)
+            {
+                yield return null;
+            }
             while (!ItemsToProcess.Any())
             {
                 if (!_allowCoroutines)
@@ -334,7 +334,10 @@ public class ArchipelagoClient
 
                 yield return null;
             }
-
+            if (SwitchDatabase.instance.getPlayerHealth() == 0)
+            {
+                yield return null;
+            }
             while (SwitchDatabase.instance.gamePaused ||
                    SwitchDatabase.instance.dialogueManager.dialogueOrCutsceneOrIngameCutsceneInProgress() ||
                    SwitchDatabase.instance.isItemPopupActive() || !IsInGame)
@@ -343,26 +346,36 @@ public class ArchipelagoClient
             }
 
             var item = ItemsToProcess.Dequeue();
-            var currentIndex = SwitchDatabase.instance.getInt("RandoIndex");
+            Plugin.Logger.LogInfo($"Checking item {item.ItemName} with index {item.Index} and boolean AP_ItemReceived_{item.Index}");
             if (SwitchDatabase.instance.getBool($"AP_ItemReceived_{item.Index}"))
             {
+                Plugin.Logger.LogInfo("Item already received.");
                 continue;
             }
-            SwitchDatabase.instance.setInt("RandoIndex", currentIndex + 1);
+
+            Plugin.Logger.LogInfo("Giving item.");
             ItemHelper.GiveFlipwitchItem(item);
             GachaHelper.RefreshGachaTokenCount_WriteSpecialGachaInstead(SwitchDatabase.instance);
             yield return new WaitForSeconds(0.2f);
         }
     }
 
-
-    public void ReAddAllPreviousChecksToEnqueueDueToDying()
+    public void StartCoroutineToEnqueuePreviousItems()
     {
-        var index = SwitchDatabase.instance.getInt("RandoIndex");
-        foreach (var item in AllReceivedItems.Where(item => item.Index >= index))
+        SwitchDatabase.instance.StartCoroutine(ReAddAllPreviousChecksToEnqueueDueToDying());
+    }
+
+    public IEnumerator ReAddAllPreviousChecksToEnqueueDueToDying()
+    {
+        yield return new WaitForSeconds(2);
+        var currentCache = ServerData.CurrentItemCache();
+        foreach (var item in currentCache)
         {
-            ItemsToProcess.Enqueue(item);
+            
+            ItemsToProcess.Enqueue(item.Value);
         }
+
+        yield return null;
     }
     
 

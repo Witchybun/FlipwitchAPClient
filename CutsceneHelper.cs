@@ -38,6 +38,11 @@ namespace FlipwitchAP
             if (flag && !isSexShuffled)
             {
                 instance.setInt("SexualExperienceCount", instance.getInt("SexualExperienceCount") + 1);
+                if (cutsceneUnlockedID.Contains("SenseiReward"))
+                {
+                    // Add to this flag now, so we know we saw this cutscene already.
+                    instance.setInt("APPlayerWand", instance.getInt("APPlayerWand") + 1);
+                }
             }
             CheckUnlockRewardsForArchipelago();
             return false;

@@ -73,10 +73,6 @@ namespace FlipwitchAP
                 ArchipelagoClient.ServerData.AreaOrder = loadedSave.AreaOrder;
 
                 GenericMethods.HandleLocationDifference();
-                if (CutsceneHelper.hasDied || Plugin.WasLastSceneMainMenu)
-                {
-                    ArchipelagoClient.AP.ReAddAllPreviousChecksToEnqueueDueToDying();
-                }
                 ArchipelagoClient.AP.AllowOutsideItems = true;
 
             }

@@ -13,5 +13,16 @@ public class InfoCatcher
         Plugin.Logger.LogInfo($"Pot name: {objectName}, Level: {position}");
         
     }
-    
+
+    [HarmonyPatch(typeof(PlayerController), "Move")]
+    [HarmonyPostfix]
+    private static void Move_ClaimUsedDoubleIfNoDouble(PlayerController __instance, float move, bool crouch, bool jump,
+        bool climbing, float moveY, bool isSlime, ref bool ___singleJump, ref bool ___doubleJump)
+    {
+
+        if (___singleJump)
+        {
+            ___doubleJump = true;
+        }
+    }
 }

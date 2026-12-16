@@ -95,7 +95,7 @@ namespace FlipwitchAP
         private static bool AnyKeyPressed_SendLocationNotGetItem(DialogueManager __instance)
         {
             var queuedItemName = (string)__instance.GetType().GetField("queuedItemName", GenericMethods.Flags).GetValue(__instance);
-            if (queuedItemName != "PeachyPeach" && (ArchipelagoClient.ServerData.QuestForSex == ArchipelagoData.Quest.Off ||
+            if (queuedItemName != "FairyCostume" && queuedItemName != "PeachyPeach" && (ArchipelagoClient.ServerData.QuestForSex == ArchipelagoData.Quest.Off ||
             ArchipelagoClient.ServerData.QuestForSex == ArchipelagoData.Quest.Sensei))
             {
                 return true;
@@ -331,14 +331,20 @@ namespace FlipwitchAP
             {
                 return true;
             }
-            var playerWandLocationCount = __instance.getInt("APPlayerWand");
-            __instance.setInt("APPlayerWand",  playerWandLocationCount + 1);
+            var sexExp = __instance.getInt("SexualExperienceCount");
             switch (__instance.getInt("PendingWandLevel"))
-            {
+            { 
+                        
                 case 1:
                 {
                     var wandLocation = SexExperienceLocations["WW: Sexual Experience Reward - Wand Upgrade 1"];
                     SendLocation(wandLocation);
+                    if (ArchipelagoClient.ServerData.QuestForSex != ArchipelagoData.Quest.All)
+                    {
+                        __instance.setInt("SexualExperienceCount", sexExp + 1);
+                        Plugin.Logger.LogInfo($"");
+                        
+                    }
                     break;
                 }
                 case 2:
@@ -406,9 +412,9 @@ namespace FlipwitchAP
         [HarmonyPrefix]
         private static bool Update_SendCheckInsteadOnCrystalTeleport(Teleporter __instance, ref string ___switchName, 
             ref bool ___approached, ref bool ___menuActivated, ref bool ___portalEnabled, ref float ___openMenuCooldown,
-            ref Animator ___aim)
+            ref Animator ___aim, ref bool ___intSet)
         {
-            if (!ArchipelagoClient.ServerData.CrystalTeleport)
+            if (ArchipelagoClient.ServerData.CrystalTeleport == ArchipelagoData.TeleportType.Off)
             {
                 return true;
             }
@@ -419,6 +425,14 @@ namespace FlipwitchAP
             bool flag = NewInputManager.instance.Interact.pressedThisFrame && !SwitchDatabase.instance.dialogueManager.dialogueOrCutsceneOrIngameCutsceneInProgress();
             if (___approached && !___menuActivated && flag && WarpLocations.TryGetValue(___switchName, out var locationData))
             {
+                if (ArchipelagoClient.ServerData.CrystalTeleport == ArchipelagoData.TeleportType.Loose)
+                {
+                    if (!___intSet)
+                    {
+                        ___intSet = true;
+                        SwitchDatabase.instance.setBool(___switchName, true);
+                    }
+                }
                 if (!ArchipelagoClient.ServerData.CheckedLocations.Contains(locationData.APLocationID))
                 {
                     SendLocation(locationData);

@@ -42,7 +42,7 @@ public class ArchipelagoData
     public Gender StartingGender { get; private set; }
     public bool ShuffleChaosPieces { get; private set; }
     public int ShopPrices { get; private set;}
-    public bool CrystalTeleport { get; private set; }
+    public TeleportType CrystalTeleport { get; private set; }
     public Quest QuestForSex { get; private set; }
     public Gacha Gachapon { get; private set; }
     public bool Shopsanity { get; private set; }
@@ -64,6 +64,7 @@ public class ArchipelagoData
     public Dictionary<string, int> AreaOrder = new();
 
     private Dictionary<string, object> _slotData;
+    private static readonly Dictionary<int, ReceivedItem> AllReceivedItems = new();
 
     public bool NeedSlotData => _slotData == null;
 
@@ -93,7 +94,7 @@ public class ArchipelagoData
         StartingGender = GetSlotSetting(GENDER_KEY, Gender.Woman);
         DeathLink = GetSlotSetting(DEATH_KEY, false);
         ShopPrices = GetSlotSetting(PRICE_KEY, 100);
-        CrystalTeleport = GetSlotSetting(CRYSTAL_KEY, false);
+        CrystalTeleport = GetSlotSetting(CRYSTAL_KEY, TeleportType.Off);
         QuestForSex = GetSlotSetting(QUEST_KEY, Quest.Quest);
         Gachapon = GetSlotSetting(GACHA_KEY, Gacha.Off);
         Shopsanity = GetSlotSetting(SHOP_KEY, false);
@@ -126,6 +127,8 @@ public class ArchipelagoData
         Plugin.Logger.LogInfo("TRANS RIGHTS.");
     }
 
+    
+
     // Why...?
     public void RegenerateGachaOrder()
     {
@@ -152,6 +155,11 @@ public class ArchipelagoData
     private StartArea GetSlotSettings(string key, StartArea defaultValue)
     {
         return (StartArea)(_slotData.TryGetValue(key, out var value) ? Enum.Parse(typeof(StartArea), value.ToString()) : GetSlotDefaultValue(key, defaultValue));
+    }
+    
+    private TeleportType GetSlotSetting(string key, TeleportType defaultValue)
+    {
+        return (TeleportType)(_slotData.TryGetValue(key, out var value) ? Enum.Parse(typeof(TeleportType), value.ToString()) : GetSlotDefaultValue(key, defaultValue));
     }
 
     private Gacha GetSlotSetting(string key, Gacha defaultValue)
@@ -218,6 +226,26 @@ public class ArchipelagoData
         return numList;
     }
 
+    public void AddItemToItemCache(int index, ReceivedItem receivedItem)
+    {
+        AllReceivedItems[index] = receivedItem;
+    }
+    
+    public void ClearAllItemCache()
+    {
+        AllReceivedItems.Clear();
+    }
+
+    public Dictionary<int, ReceivedItem> CurrentItemCache()
+    {
+        return AllReceivedItems;
+    }
+
+    public int GetReceivedItemCount()
+    {
+        return AllReceivedItems.Count;
+    }
+
     public enum Gender
     {
         Woman = 0,
@@ -256,6 +284,13 @@ public class ArchipelagoData
         FungalForest = 14,
         AngelicHallway = 15,
         SlimyDepths = 16,
+    }
+
+    public enum TeleportType
+    {
+        Off = 0,
+        Loose = 1,
+        Strict = 2
     }
     
 }

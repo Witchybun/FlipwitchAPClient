@@ -29,7 +29,7 @@ public class TeleportHelper
     [HarmonyPrefix]
     private static bool Update_DisallowGivingWarpIfCrystalTeleport(Teleporter __instance, ref bool ___intSet)
     {
-        if (!ArchipelagoClient.ServerData.CrystalTeleport)
+        if (ArchipelagoClient.ServerData.CrystalTeleport != ArchipelagoData.TeleportType.Strict)
         {
             return true;
         }

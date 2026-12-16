@@ -33,7 +33,23 @@ namespace FlipwitchAP
                     Plugin.Logger.LogWarning($"Could not find location for {itemListings[i].itemNameID}");
                     continue;
                 }
-                var locationScout = ArchipelagoClient.ServerData.ScoutedLocations[location.APLocationID];
+
+                if (!ArchipelagoClient.ServerData.ScoutedLocations.TryGetValue(location.APLocationID,
+                        out var locationScout))
+                {
+                    for (int s = 400; s < 500; s++)
+                    {
+                        if (ArchipelagoClient.ServerData.ScoutedLocations.ContainsKey(s))
+                        {
+                            Plugin.Logger.LogInfo($"Found location {s}: {ArchipelagoClient.ServerData.ScoutedLocations[s].Name}");
+                        }
+                        else
+                        {
+                            Plugin.Logger.LogInfo($"Location {s} does not exist.");
+                        }
+                    }
+                    continue;
+                }
                 itemListings[i].listingName.textObject.text = locationScout.Name;
                 itemListings[i].listingName.translationKey = locationScout.Name;
                 if (int.TryParse(itemListings[i].listingCost.text, out var _))
@@ -125,7 +141,13 @@ namespace FlipwitchAP
                 Plugin.Logger.LogWarning($"Could not find location for {itemName}");
                 return true;
             }
-            var locationScout = ArchipelagoClient.ServerData.ScoutedLocations[FlipwitchLocations.ShopLocations[itemName].APLocationID];
+
+            if (!ArchipelagoClient.ServerData.ScoutedLocations.TryGetValue(
+                    FlipwitchLocations.ShopLocations[itemName].APLocationID, out var locationScout))
+            {
+                // In this instance, its likely that the item is vanilla due to quest being Sensei or lower.
+                return true;
+            }
             var isOwnGame = locationScout.Game == ArchipelagoClient.Game;
             var shopItemName = "";
             var shopItemFlav = "";

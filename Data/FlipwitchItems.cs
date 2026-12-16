@@ -19,11 +19,11 @@ namespace FlipwitchAP
 
         public static readonly List<string> QuestItems = new()
         {
-            "FairyBubble", "BewitchedBubble", "GoblinHeadshot", "GoblinBusinessCard", "GoblinModelLuggage", "MimicKey", "DeliciousMilk", 
+            "BewitchedBubble", "GoblinHeadshot", "GoblinBusinessCard", "GoblinModelLuggage", "MimicKey", "DeliciousMilk", 
             "GlassWand", "BelleMilkshake", "CatGirlsClothes", "MomoBotAdminPassword", "Cowbell", "LegendaryHalo", "Wine", 
             "CherryKey", "VIPKey", "AngelLetter", "DemonLetter", "FungalKey", "FungalForestDeed", "AbandonedApartmentKey", 
             "HellishDango", "HeavenlyDaikon", "SummonStone1", "SummonStone2", "SummonStone3", "SoulFragment1", "SoulFragment2", "SoulFragment3", 
-            "BunnyCostume", "MaidContract", "SilkySlime"
+            "MaidContract", "SilkySlime"
         };
 
         public static readonly List<string> WarpItems = new()

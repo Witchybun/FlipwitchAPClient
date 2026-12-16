@@ -13,6 +13,7 @@ public class DeathLinkHandler
     private string slotName;
     private readonly DeathLinkService service;
     private readonly Queue<DeathLink> deathLinks = new();
+    public static bool AllowDeathlink = true;
 
     /// <summary>
     /// instantiates our death link handler, sets up the hook for receiving death links, and enables death link if needed
@@ -69,6 +70,7 @@ public class DeathLinkHandler
         {
             if (deathLinks.Count < 1) return;
             var deathLink = deathLinks.Dequeue();
+            if (!AllowDeathlink) return;  // Delete the deathlink, you are spared.
             var cause = deathLink.Cause.IsNullOrWhiteSpace() ? GetDeathLinkCause(deathLink) : deathLink.Cause;
             ArchipelagoClient.PlayerWasDeathlinked = true;
             SwitchDatabase.instance.setPlayerHealth(0);
@@ -78,6 +80,11 @@ public class DeathLinkHandler
         {
             Plugin.Logger.LogError(e);
         }
+    }
+
+    public static void ToggleDeathLinkBlocker()
+    {
+        AllowDeathlink = !AllowDeathlink;
     }
 
     /// <summary>

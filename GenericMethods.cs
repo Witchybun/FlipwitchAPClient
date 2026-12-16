@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Reflection;
 using FlipwitchAP.Archipelago;
 using FlipwitchAP.Data;
@@ -12,6 +13,7 @@ namespace FlipwitchAP
     public class GenericMethods
     {
         public const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        private static float deathLinkTimer = 5f;
 
         [HarmonyPatch(typeof(MainMenuScreen), "StartNewGame")]
         [HarmonyPrefix]
@@ -138,6 +140,36 @@ namespace FlipwitchAP
                     stupidFuckingPot.name = "pot_breakable_thin_evil";
                     return;
                 }
+            }
+        }
+
+        [HarmonyPatch(typeof(PlayerMovement), "setDead")]
+        [HarmonyPrefix]
+        private static void SetDead_DisableItemReceivingCodeUntilSafe(bool isDead)
+        {
+            if (isDead && !SwitchDatabase.instance.dialogueManager.dialogueOrCutsceneOrIngameCutsceneInProgress())
+            {
+                ArchipelagoClient.PlayerDiedRestarting = true;
+            }
+        }
+
+        private static IEnumerator DelayNextDeathlink()
+        {
+            DeathLinkHandler.ToggleDeathLinkBlocker();
+            yield return new WaitForSeconds(5);
+            DeathLinkHandler.ToggleDeathLinkBlocker();
+        }
+
+        [HarmonyPatch(typeof(GameOverManager), "Update")]
+        [HarmonyPostfix]
+        private static void Update_ResumeAllowingItemsOnReviveAndRefillItemList(GameOverManager __instance, ref bool ___buttonHeld, ref bool ___reviveSelected)
+        {
+            if ((NewInputManager.instance.Submit.pressedThisFrame ||
+                 NewInputManager.instance.Interact.pressedThisFrame))
+            {
+                ArchipelagoClient.PlayerDiedRestarting = false;
+                ArchipelagoClient.AP.StartCoroutineToEnqueuePreviousItems();
+                SwitchDatabase.instance.StartCoroutine(DelayNextDeathlink());
             }
         }
         

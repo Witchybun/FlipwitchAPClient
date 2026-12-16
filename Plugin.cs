@@ -1,4 +1,5 @@
-﻿using BepInEx;
+﻿using System;
+using BepInEx;
 using BepInEx.Logging;
 using FlipwitchAP.Archipelago;
 using FlipwitchAP.Data;
@@ -81,6 +82,16 @@ public class Plugin : BaseUnityPlugin
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
+    private void Update()
+    {
+        if (notifCounter > 30)
+        {
+            notifCounter = 0;
+        }
+
+        notifCounter += 1;
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         ArchipelagoClient.IsInGame = scene.name != "MainMenu";
@@ -91,6 +102,8 @@ public class Plugin : BaseUnityPlugin
         {
             ArchipelagoClient.Cleanup();
             ArchipelagoClient.ServerData.CheckedLocations = new();
+            Logger.LogInfo("Clearing the item cache.");
+            ArchipelagoClient.ServerData.ClearAllItemCache();
         }
         else
         {
