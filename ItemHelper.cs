@@ -46,7 +46,6 @@ namespace FlipwitchAP
                 case "Animal Coin":
                     {
                         var totalCount = SwitchDatabase.instance.getInt("AllAPAnimalCoin");
-                        Plugin.Logger.LogWarning($"Received coin total: {totalCount}");
                         if (totalCount > 9)
                         {
                             return;
@@ -59,7 +58,6 @@ namespace FlipwitchAP
                 case "Bunny Coin":
                     {
                         var totalCount = SwitchDatabase.instance.getInt("AllAPBunnyCoin");
-                        Plugin.Logger.LogWarning($"Received coin total: {totalCount}");
                         if (totalCount > 9)
                         {
                             return;
@@ -72,7 +70,6 @@ namespace FlipwitchAP
                 case "Monster Coin":
                     {
                         var totalCount = SwitchDatabase.instance.getInt("AllAPMonsterCoin");
-                        Plugin.Logger.LogWarning($"Received coin total: {totalCount}");
                         if (totalCount > 9)
                         {
                             return;
@@ -85,7 +82,6 @@ namespace FlipwitchAP
                 case "Angel & Demon Coin":
                     {
                         var totalCount = SwitchDatabase.instance.getInt("AllAPAngelDemonCoin");
-                        Plugin.Logger.LogWarning($"Received coin total: {totalCount}");
                         if (totalCount > 9)
                         {
                             return;
@@ -98,8 +94,7 @@ namespace FlipwitchAP
                 case "Promotional Coin":
                     {
                         var totalCount = SwitchDatabase.instance.getInt("AllAPPromotionalCoin");
-                        Plugin.Logger.LogWarning($"Received coin total: {totalCount}");
-                        if (totalCount > 1)
+                        if (totalCount > 0)
                         {
                             return;
                         }
@@ -328,6 +323,104 @@ namespace FlipwitchAP
                 SwitchDatabase.instance.givePlayerItem(trueName, true);
                 return;
             }
+
+            if (name.Contains(" Honey Blocks"))
+            {
+                switch (name)
+                {
+                    case "Witchy Woods Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APWoodsBounce", true);
+                        break;
+                    }
+                    case "Spirit City Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APCityBounce", true);
+                        break;
+                    }
+                    case "Ghost Castle Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APGhostBounce", true);
+                        break;
+                    }
+                    case "Jigoku Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APJigokuBounce", true);
+                        break;
+                    }
+                    case "Fungal Forest Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APFungalBounce", true);
+                        break;
+                    }
+                    case "Tengoku Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APTengokuBounce", true);
+                        break;
+                    }
+                    case "Umi Umi Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APUmiBounce", true);
+                        break;
+                    }
+                    case "Chaos Castle Honey Blocks":
+                    {
+                        SwitchDatabase.instance.setBool("APChaosBounce", true);
+                        break;
+                    }
+                }
+
+                return;
+            }
+            if (name.Contains(" Ladders"))
+            {
+                switch (name)
+                {
+                    case "Witchy Woods Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APWoodsLadder", true);
+                        break;
+                    }
+                    case "Spirit City Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APCityLadder", true);
+                        break;
+                    }
+                    case "Ghost Castle Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APGhostLadder", true);
+                        break;
+                    }
+                    case "Jigoku Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APJigokuLadder", true);
+                        break;
+                    }
+                    case "Fungal Forest Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APFungalLadder", true);
+                        break;
+                    }
+                    case "Tengoku Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APTengokuLadder", true);
+                        break;
+                    }
+                    case "Umi Umi Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APUmiLadder", true);
+                        break;
+                    }
+                    case "Chaos Castle Ladders":
+                    {
+                        SwitchDatabase.instance.setBool("APChaosLadder", true);
+                        break;
+                    }
+                }
+
+                return;
+            }
+            
             Plugin.Logger.LogError($"Item {name} was not caught by any of the cases.  Doing nothing.");
 
         }

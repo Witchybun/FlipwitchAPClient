@@ -79,7 +79,7 @@ namespace FlipwitchAP
             var lookup = CleanString(item);
             int.TryParse(nameArray[2], out var locationID);
             var player = nameArray[3];
-            itemNameId = $"{player}'s {item}";
+            itemNameId = player == "{}" ? item : $"{player}'s {item}";
             Plugin.Logger.LogInfo($"Info: Item Name ID: {itemNameId}, Game: {game}, After Cleanup: {gameLookup}, Item: {item}, After Cleanup: {lookup}");
             if (!DoesSpriteExist(gameLookup, lookup, out var lookupName))
             {
@@ -220,6 +220,14 @@ namespace FlipwitchAP
                     newSpriteData = new SpriteData(itemDescription, sprite);
                     GameToSpriteData[gameLookup][lookup] = newSpriteData;
                 }
+
+                if (cleanGameName == "Flipwitch Forbidden Sex Hex")
+                {
+                    foreach (var item in GameToSpriteData[cleanGameName])
+                    {
+                        Plugin.Logger.LogInfo($"{item.Key}, {item.Value.Description}");
+                    }
+                }
             }
         }
 
@@ -286,12 +294,18 @@ namespace FlipwitchAP
         {
             if (!GameToSpriteData.TryGetValue(gameName, out var gameInfo))
             {
+                Plugin.Logger.LogInfo($"The item {itemName} for {gameName} doesn't exist");
                 lookupName = "ArchipelagoGeneric";
                 return false;
             }
 
             if (!gameInfo.ContainsKey(itemName))
             {
+                Plugin.Logger.LogInfo($"For game {gameName} we have...");
+                foreach (var term in gameInfo)
+                {
+                    Plugin.Logger.LogInfo($"Item: {term.Key}");
+                }
                 lookupName = "Generic";
                 return false;
             }

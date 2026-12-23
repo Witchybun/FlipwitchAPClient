@@ -186,8 +186,27 @@ namespace FlipwitchAP
             { "Fungal Forest Teleport", "Mama mia..." },
             { "Slime Citadel Teleport", "Hold on let me make a call..." },
             { "Slimy Depths Teleport", "So slimey!" },
-            { "Umi Umi Teleport", "Time to take a swim!" }
+            { "Umi Umi Teleport", "Time to take a swim!" },
+            { "Witchy Woods Honey Blocks", "Time to bounce in the woods like a bunny!"},
+            { "Spirit City Honey Blocks", "Bouncin' in the city!"},
+            { "Ghost Castle Honey Blocks", "Is there a way to make honey scary?"},
+            { "Jigoku Honey Blocks", "So hellish!  And sticky!"},
+            { "Fungal Forest Honey Blocks", "Time to bounce in the forest like a rabbit!"},
+            { "Tengoku Honey Blocks", "How do you bounce higher than heaven?"},
+            { "Umi Umi Honey Blocks", "Do these even work underwater?"},
+            { "Chaos Castle Honey Blocks", "How chaotic!"},
+            { "Witchy Woods Ladders", "The goblins made them I bet!"},
+            { "Spirit City Ladders", "Funded by the taxpayers!"},
+            { "Ghost Castle Ladders", "They're so creaky and fragile..."},
+            { "Jigoku Ladders", "Ouch, they're hot!"},
+            { "Fungal Forest Ladders", "There's no way the mushrooms made these.  The pigs maybe?"},
+            { "Tengoku Ladders", "The ladders to heaven are made with gold!"},
+            { "Umi Umi Ladders", "Oh if I could just swim..."},
+            { "Chaos Castle Ladders", "Let me guess I can climb in midair using these."},
+            
         };
+        
+        
 
 
         public static readonly Dictionary<ItemFlags, string> ClassificationToUseBlurb = new()

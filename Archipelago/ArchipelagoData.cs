@@ -37,6 +37,7 @@ public class ArchipelagoData
     private const string STARTING_AREA_KEY = "starting_area";
     private const string POTSANITY_KEY = "pottery_lottery";
     private const string GOONER_KEY = "i_am_a_gooner";
+    private const string OBJECT_KEY = "object_rando";
     public string ClientVersion { get; private set; }
     public int Seed { get; set; }
     public Gender StartingGender { get; private set; }
@@ -57,6 +58,8 @@ public class ArchipelagoData
     public List<int> BunnyGachaOrder { get; private set; }
     public List<int> MonsterGachaOrder { get; private set; }
     public List<int> AngelGachaOrder { get; private set; }
+    public bool HoneyBlocks { get; private set; }
+    public bool Ladders { get;  private set; }
     public Dictionary<string, string> HintLookup { get; private set; }
     public Dictionary<string, string> FortuneTellerLookup { get; private set; }
     public bool IsTherePlaythroughGenerated { get; private set; }
@@ -111,6 +114,10 @@ public class ArchipelagoData
         {
             Plugin.Logger.LogError(e.Message);
         }
+        var  objectRando = GetSlotSetting(OBJECT_KEY, "");
+        var objectRandoList = JsonConvert.DeserializeObject<List<string>>(objectRando);
+        HoneyBlocks = objectRandoList.Contains("Honey Blocks");
+        Ladders =  objectRandoList.Contains("Ladders");
         var animalOrderData = GetSlotSetting(ANIMAL_KEY, "");
         AnimalGachaOrder = ProcessGachaList(JsonConvert.DeserializeObject<List<string>>(animalOrderData));
         var bunnyOrderData = GetSlotSetting(BUNNY_KEY, "");

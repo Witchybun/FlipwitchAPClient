@@ -17,7 +17,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGUID = "com.Albrekka.FlipwitchAP";
     public const string PluginName = "FlipwitchAP";
-    public const string PluginVersion = "1.1.8";
+    public const string PluginVersion = "2.0.0";
     private const string APDisplayInfo = $"Archipelago v{ArchipelagoClient.APVersion}";
     public static ArchipelagoClient ArchipelagoClient { get; private set; }
     public static int notifCounter = 0;
@@ -90,6 +90,11 @@ public class Plugin : BaseUnityPlugin
         }
 
         notifCounter += 1;
+    }
+
+    public static string CurrentScene()
+    {
+        return _currentScene;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

@@ -43,7 +43,32 @@ namespace FlipwitchAP.Data
             { "Fungal Forest Teleport", "PortablePortal" },
             { "Slime Citadel Teleport", "PortablePortal" },
             { "Slimy Depths Teleport", "PortablePortal" },
-            { "Umi Umi Teleport", "PortablePortal" }
+            { "Umi Umi Teleport", "PortablePortal" },
+        };
+
+        public static readonly Dictionary<string, string> BlocksAndLaddersTranslation = new()
+        {
+
+            {
+                "Witchy Woods Honey Blocks", "Flipwitch Forbidden Sex Hex###Witchy Woods Honey Blocks###555###{}"
+            }, // To utilize the patched method of using a custom popup, and the fact that a player in AP can't have a { in their name.
+            { "Spirit City Honey Blocks", "Flipwitch Forbidden Sex Hex###Spirit City Honey Blocks###555###{}" },
+            { "Ghost Castle Honey Blocks", "Flipwitch Forbidden Sex Hex###Ghost Castle Honey Blocks###555###{}" },
+            { "Jigoku Honey Blocks", "Flipwitch Forbidden Sex Hex###Jigoku Honey Blocks###555###{}" },
+            {
+                "Fungal Forest Honey Blocks", "Flipwitch Forbidden Sex Hex###Fungal Forest Honey Blocks###555###{}"
+            },
+            { "Tengoku Honey Blocks", "Flipwitch Forbidden Sex Hex###Tengoku Honey Blocks###555###{}" },
+            { "Umi Umi Honey Blocks", "Flipwitch Forbidden Sex Hex###Umi Umi Honey Blocks###555###{}" },
+            { "Chaos Castle Honey Blocks", "Flipwitch Forbidden Sex Hex###Chaos Castle Honey Blocks###555###{}" },
+            { "Witchy Woods Ladders", "Flipwitch Forbidden Sex Hex###Witchy Woods Ladders###555###{}" },
+            { "Spirit City Ladders", "Flipwitch Forbidden Sex Hex###Spirit City Ladders###555###{}" },
+            { "Ghost Castle Ladders", "Flipwitch Forbidden Sex Hex###Ghost Castle Ladders###555###{}" },
+            { "Jigoku Ladders", "Flipwitch Forbidden Sex Hex###Jigoku Ladders###555###{}" },
+            { "Fungal Forest Ladders", "Flipwitch Forbidden Sex Hex###Fungal Forest Ladders###555###{}" },
+            { "Tengoku Ladders", "Flipwitch Forbidden Sex Hex###Tengoku Ladders###555###{}" },
+            { "Umi Umi Ladders", "Flipwitch Forbidden Sex Hex###Umi Umi Ladders###555###{}" },
+            { "Chaos Castle Ladders", "Flipwitch Forbidden Sex Hex###Chaos Castle Ladders###555###{}" },
         };
 
         private static readonly List<string> Rings = new()

@@ -551,6 +551,7 @@ namespace FlipwitchAP
 
         private static void FakeInternalPopUpItem(long locationID, ArchipelagoItem scoutedInformation)
         {
+            Plugin.Logger.LogInfo("Doing a fake internal popup.");
             var swappedItem = "Blank";
             var name = scoutedInformation.Name;
             var swappedDesc = "";
@@ -558,10 +559,16 @@ namespace FlipwitchAP
             var isOwnItem = scoutedInformation.SlotName == ArchipelagoClient.ServerData.SlotName;
             if (isOwnItem)
             {
+                Plugin.Logger.LogInfo("Its my item.");
                 if (scoutedInformation.Name.Contains(" Figure #"))
                 {
                     swappedItem = "BewitchedBubble";
                     swappedDesc = "Its a gachapon from one of those machines in Spirit Town!";
+                }
+                else if (name.Contains(" Ladders") | name.Contains(" Honey Blocks"))
+                {
+                    name = ItemIconDatabase.BlocksAndLaddersTranslation[name];
+                    swappedDesc = FlipwitchItems.APItemToCustomDescription[scoutedInformation.Name];
                 }
                 else
                 {
@@ -589,6 +596,7 @@ namespace FlipwitchAP
                 }
                 swappedFlav = FlipwitchItems.ClassificationToUseBlurb[singleClassification];
             }
+
             var fakeAnim = SwitchDatabase.instance.itemDictionary["Blank"].animatorController;
             if (isOwnItem)
             {
@@ -606,7 +614,8 @@ namespace FlipwitchAP
                 Plugin.Logger.LogError($"Location {location.APLocationName} does not exist in the scouted information table!");
                 return;
             }
-            if (scoutedInformation.IsOwnItem || scoutedInformation.Game == ArchipelagoClient.Game)
+            var isLadderOrBlock = scoutedInformation.Name.Contains(" Ladders") || scoutedInformation.Name.Contains(" Honey Blocks");
+            if ((scoutedInformation.IsOwnItem || scoutedInformation.Game == ArchipelagoClient.Game) && !isLadderOrBlock)
             {
                 var isShrimple = !FlipwitchItems.SkipPopupItems.Contains(scoutedInformation.Name);
                 if (isShrimple && !scoutedInformation.Name.Contains(" Figure #"))
